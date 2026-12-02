@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7">
+
+            <div class="card p-4">
+
+                <h3 class="mb-4">
+                    Porosit: {{ product.name }}
+                </h3>
+
+                <p>
+                    Çmimi: {{ product.price }} Leke
+                </p>
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-dark">
+                        Dërgo Porosinë
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1>{{ product.name }}</h1>
+
+    <p>{{ product.description }}</p>
+
+    <h3>Ler nje vleresim</h3>
+
+    <form method="POST" action="{% url 'add_review' product.id %}">
+        {% csrf_token %}
+
+        <input type="text" name="reviewer_name" placeholder="Emri juaj" required>
+
+        <select name="rating" required>
+            <option value="">Zgjidh vleresimin</option>
+            <option value="1">⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="5">⭐⭐⭐⭐⭐</option>
+        </select>
+
+        <textarea name="comment" placeholder="Shkruaj review-n..." required></textarea>
+
+        <button type="submit" class="btn btn-outline-dark">
+            Dergo
+        </button>
+    </form>
+
+    <hr>
+
+    <h3>Review-t</h3>
+
+    {% for review in reviews %}
+    <div>
+        <strong>{{ review.reviewer_name }}</strong>
+        <p>{{ review.rating }} ⭐</p>
+        <p>{{ review.comment }}</p>
+    </div>
+    {% empty %}
+    <p>Nuk ka ende review.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,121 @@
+:root {
+    --color-primary: #ffdeccbb;
+
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    line-height: 1.5;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+}
+
+.navbar {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(1200px, calc(100% - 40px));
+    height: 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffdeccbb;
+    z-index: 99;
+
+    border-radius: 35px;
+    border: 1px solid #eee;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
+}
+
+.honeybake-logo {
+    display: flex;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0;
+}
+
+.honeybake-logo img {
+    display: block;
+    width: 85px;
+    height: auto;
+}
+
+.navColor {
+    background-color: var(--color-primary);
+}
+
+.honeybake-title {
+    font-family: "Maitree", serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+
+    background: linear-gradient(
+        45deg,
+        #a67c00,
+        #d4af37,
+        #f7e7a9,
+        #d4af37,
+        #a67c00
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.welcome-section {
+    background-color: #ffece5;
+    padding: 80px 20px;
+}
+.products-section {
+    background-color: #fff5f2;
+}
+
+.category-page {
+    padding-top: 110px !important;
+    padding-bottom: 50px;
+}
+footer {
+    background-color: #563C2E;
+
+}
+
+footer a {
+    text-decoration: none;
+}
+
+footer .container-fluid {
+    padding-top: 30px;
+}
+.copyright {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+    color: white;
+    font-size: 14px;
+}
+
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background-color: #ffdeccbb;
+        border-radius: 0 0 25px 25px;
+        padding: 15px;
+    }
+}
+
+
+@media(max-width:500px) {
+    .hapesireCol {
+        margin-top: 100px;
+    }
+}

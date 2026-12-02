@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Kontakt {% endblock %}
+{% block content %}
+<section class="container py-5" style="padding-top: 120px !important;">
+    <div class="row g-5">
+        <div class="col-12 col-md-6">
+            <h1>Na Kontaktoni</h1>
+            <p class="text-muted">
+                Keni deshire per nje torte speciale apo nje porosi?
+                Na shkruani dhe do t'ju kontaktojme sa me shpejt.
+            </p>
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert
+                alert-{{message.tags}}{% if message.tags == 'error'%}
+                bg-danger-subtle text-emphasis-danger  {% endif %}
+                " role="alert">
+                {{message}}
+            </div>
+            {% endfor %}
+            {% endif %}
+            <form method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="name" class="form-label">
+                        Emri dhe Mbiemri
+                    </label>
+
+                    <input type="text" id="name" name="name" class="form-control"
+                        placeholder="Shkruani emrin dhe mbiemrin tuaj" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">
+                        Email
+                    </label>
+
+                    <input type="email" id="email" name="email" class="form-control"
+                        placeholder="Shkruani email-in tuaj" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="phone" class="form-label">
+                        Numri i telefonit
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Shkruani numrin tuaj"
+                        inputmode="numeric" oninput="this.value = this.value.replace(/\D/g, '')">
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">
+                        Adresa
+                    </label>
+
+                    <input type="text" id="address" name="address" class="form-control"
+                        placeholder="Shkruani adresen tuaj">
+                </div>
+
+                <div class="mb-3">
+                    <label for="order" class="form-label">
+                        Lloji i porosise
+                    </label>
+
+                    <select id="order" name="order" class="form-select">
+                        <option value="">
+                            Zgjidhni nje produkt
+                        </option>
+
+                        {% for product in products %}
+                        <option value="{{ product.name }}" {% if selected_product == product.name %}selected{% endif %}>
+                            {{ product.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="message" class="form-label">
+                        Mesazhi
+                    </label>
+
+                    <textarea id="message" name="message" class="form-control" rows="5"
+                        placeholder="Na tregoni per porosine tuaj..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-dark px-5">
+                    DERGO
+                </button>
+
+            </form>
+        </div>
+        <div class="col-12 col-md-6">
+            <h3>Na Vizitoni</h3>
+
+            <p class="text-muted">
+                Ejani te provoni embelsirat tona te fresketa!
+            </p>
+
+            <div class="mb-3">
+                <strong>Adresa:</strong>
+                <p>Tirana e Re, Sheshi Wilson</p>
+            </div>
+
+            <div class="mb-3">
+                <strong>Telefon:</strong>
+                <p>+355 68 000 0000</p>
+            </div>
+
+            <div class="mb-3">
+                <strong>Orari:</strong>
+                <p>E Hene - E Shtune: 08:00 - 19:00</p>
+            </div>
+
+            <h4 class="mt-4">Vendndodhja</h4>
+
+            <div class="ratio ratio-16x9">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d191779.08954255076!2d19.509620194531255!3d41.318689699999986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350317aff0f369d%3A0x63cb1a40f05eaf74!2sTirana%20e%20Re%2C%20Sheshi%20Wilson!5e0!3m2!1sen!2s!4v1788336485706!5m2!1sen!2s"
+                    style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

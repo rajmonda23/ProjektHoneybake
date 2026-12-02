@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ detail_cat.category_name }}{% endblock %}
+{% block content %}
+<main class="container" style="padding-top: 120px; padding-bottom: 50px;">
+    <div class="text-center mb-4">
+        <h1>{{ detail_cat.category_name }}</h1>
+        {% if detail_cat.category_description %}
+        <p class="lead">{{ detail_cat.category_description }}</p>
+        {% endif %}
+    </div>
+
+    <div class="row g-4">
+        {% for product in category_product %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                {% if product.product_image %}
+                <img src="{{ product.product_image.url }}" class="card-img-top" alt="{{ product.name }}"
+                    style="height: 250px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body text-center">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    {% if product.price %}
+                    <p class="card-text">{{ product.price|floatformat:0 }} Leke</p>
+                    {% endif %}
+                    <a href="{% url 'contactPage' %}?product={{ product.name|urlencode }}" class="btn btn-outline-dark">
+                        Bej nje Porosi
+                    </a>
+                    <a href="{% url 'add_review' product.id %}" class="btn btn-outline-dark mt-2">
+                     Ler nje Review
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="text-center">Nuk ka produkte per kete kategori.</p>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

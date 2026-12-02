@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head >
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} {% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Maitree:wght@200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="icon" type="images/png" href="{% static 'images/logo.png' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body style="background-color: #fae6db;">
+    {% include 'navbar.html' %}
+    <main class="page-content">
+        {% block content %} {% endblock %}
+    </main>
+    {% include 'footer.html' %}
+    <div style="position:fixed; top:0; left:0; width:100%; height:30px;
+           background-color:#ffece5; color:black; z-index:2000;
+           display:flex; align-items:center; justify-content:space-between;
+           padding:0 25px;">
+        <div>
+            <a href="mailto:info@honeybake.al" class="text-decoration-none text-black">
+                <i class="fa-regular fa-envelope"></i>
+                info@honeybake.al
+            </a>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px;">
+
+            <a href="https://www.instagram.com/" target="_blank" class="text-black position-relative"><i
+                    class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.pinterest.com/" target="_blank" class="text-black position-relative"><i
+                    class="fa-brands fa-pinterest-p"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" class="text-black position-relative"><i
+                    class="fa-brands fa-square-youtube"></i></a>
+
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="{% static 'js/base.js' %}"></script>
+</body>
+
+</html>

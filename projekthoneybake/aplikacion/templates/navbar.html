@@ -1,0 +1,67 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navColor">
+    <div class="container-fluid">
+        <a class="navbar-brand honeybake-logo" href="{% url 'homePage' %}">
+            <img src="{% static 'images/logo.png' %}" alt="HoneyBake" width="85">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end pe-3" id="navbarNav">
+            <ul class="navbar-nav mb-2 mb-lg-0 gap-lg-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'homePage' %}" onmouseover="this.style.backgroundColor='#ffece5'"
+                        onmouseout="this.style.backgroundColor='transparent'">Kryefaqja</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle text-black" href="#" role="button" data-bs-toggle="dropdown"
+                        onmouseover="this.style.backgroundColor='#ffece5'"
+                        onmouseout="this.style.backgroundColor='transparent'">Produktet</a>
+                    <ul class="dropdown-menu" style="background-color: #f8dcd1;">
+                        <li><a class="dropdown-item" href="{% url 'tortaPage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Torta</a></li>
+                        <li><a class="dropdown-item" href="{% url 'embelsiraPage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Embelsira</a></li>
+                        <li><a class="dropdown-item" href="{% url 'biskotaPage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Biskota</a></li>
+                        <li><a class="dropdown-item" href="{% url 'macaroonsPage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Macaroons</a></li>
+                        <li><a class="dropdown-item" href="{% url 'panetonePage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Panetone</a></li>
+                        <li><a class="dropdown-item" href="{% url 'akullorePage' %}"
+                                onmouseover="this.style.backgroundColor='#e8c4b8'"
+                                onmouseout="this.style.backgroundColor='transparent'">Akullore</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'aboutPage' %}" onmouseover="this.style.backgroundColor='#ffece5'"
+                        onmouseout="this.style.backgroundColor='transparent'">Rreth Nesh</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contactPage' %}"
+                        onmouseover="this.style.backgroundColor='#ffece5'"
+                        onmouseout="this.style.backgroundColor='transparent'">Kontakt</a>
+                </li>
+            </ul>
+            <div class="d-flex align-items-center gap-3">
+                <form class="d-flex" method="GET" action="{% url 'searchPage' %}">
+                    <input class="form-control" type="search" name="search_input" placeholder="Kerko...">
+
+                    <button type="submit" class="btn border-0 text-black" aria-label="Kërko">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </form>
+
+
+            </div>
+
+        </div>
+    </div>
+</nav>

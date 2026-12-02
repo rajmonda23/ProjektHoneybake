@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block content %}
+<section class="position-relative overflow-hidden">
+    <video class="w-100 d-block object-fit-cover" autoplay muted loop playsinline style="height: 500px;">
+        <source src="{% static 'videos/vid1.mp4' %}" type="video/mp4">
+    </video>
+    <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+
+    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
+
+        <div class="container text-white">
+
+            <div class="row">
+                <div class="col-lg-7">
+
+                    <p class="honeybake-title mb-2">
+                        HoneyBake
+                    </p>
+
+                    <h1 class="display-3 fw-bold">
+                        Embelsia qe te ngroh shpirtin
+                    </h1>
+
+                    <p class="lead mt-3">
+                        "Shija e vertete e embelsise, ne çdo kafshate."
+                    </p>
+
+                    <div class="mt-4">
+
+                        <a href="#produktet" class="btn btn-outline-light btn-lg rounded-pill px-4 me-2">
+                            Shiko Produktet
+                        </a>
+
+                        <a href="{% url 'contactPage' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                            Na Kontakto
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="py-5 welcome-section">
+
+    <div class="container text-center">
+
+        <p class="text-uppercase text-muted small fw-semibold mb-2">
+            Mirë se vini ne HoneyBake
+        </p>
+
+        <h2 class="display-6 fw-bold">
+
+        </h2>
+
+        <p class="lead text-muted mx-auto mt-3" style="max-width: 800px;">
+            Aty ku pasioni per pastiçerine takohet me dashurine per
+            shijet e veçanta.
+            Nga tortat elegante te embelsirat e pergatitura me kujdes, çdo krijim yne eshte menduar per t'ju
+            dhuruar nje moment te vogel lumturie. Zgjedhim perberes cilesore, receta te dashura dhe i japim çdo
+            embelsire nje prekje te veçante.
+            Sepse disa momente meritojne te shijohen me embel.
+            Zbuloni koleksionin tone te embelsirave dhe gjeni shijen qe do ta beje diten tuaj edhe me te bukur.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="products-section" id="produktet">
+    <div class="container py-5">
+
+        <div class="text-center mb-5">
+            <h2>Zbuloni ëmbëlsirat tona</h2>
+            <p>
+                Nga tortat elegante te ëmbëlsirat tradicionale,
+                kemi diçka për çdo shije.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                    <img src="{% static 'images/torta.jpg' %}" class="card-img-top" alt="Torta"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center d-flex flex-column">
+
+                        <h5 class="card-title">
+                            Torta
+                        </h5>
+                        <p class="card-text">
+                            Çdo feste meriton nje torte te paharrueshme.
+                            Ne HoneyBake, çdo torte pergatitet me perkushtim, perberes te zgjedhur dhe shume dashuri,
+                            per t’ju ofruar kombinimin perfekt te shijes dhe elegances.
+                            Nga tortat klasike e te shijshme, tek krijimet moderne dhe te personalizuara, gjeni torten
+                            qe pershtatet ne menyre perfekte me momentin tuaj.
+                            Zgjidhni shijen, festoni momentin dhe lereni embelsine te flase.
+                        </p>
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                    <img src="{% static 'images/embelsira.jpg' %}" class="card-img-top" alt="Ëmbëlsira"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center d-flex flex-column">
+
+                        <h5 class="card-title">
+                            Ëmbëlsira
+                        </h5>
+                        <p class="card-text">
+                            Nje kafshate e vogel, nje moment i madh kenaqesie.
+                            Zbuloni perzgjedhjen tone te embelsirave, te pergatitura me perberes cilesore, receta te
+                            veçanta dhe shume perkushtim.
+                            Nga shijet klasike qe nuk dalin kurre nga moda, tek krijimet tona moderne, çdo embelsire
+                            HoneyBake eshte krijuar per t’ju embelsuar diten.
+                            Zgjidhni te preferuaren tuaj dhe shijoni embelsine e vertete te HoneyBake.
+                        </p>
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                    <img src="{% static 'images/cookies.jpg' %}" class="card-img-top" alt="Biskota"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title">
+                            Biskota
+                        </h5>
+                        <p class="card-text">
+                            Biskota te vogla, kenaqesi e madhe
+                            krokante, aromatike dhe te pergatitura me dashuri.
+                            Biskotat HoneyBake jane perfekte per çdo moment — shoqeruese te mrekullueshme te kafese, nje
+                            kenaqesi e vogel gjate dites apo nje embelsi per t’u ndare me te dashurit.
+                            Zbuloni shijet tona dhe gjeni biskoten tuaj te preferuar.
+                        </p>
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                    <img src="{% static 'images/panetone.jpg' %}" class="card-img-top" alt="Panetone"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title">
+                            Panetone
+                        </h5>
+                        <p class="card-text">
+                            Shija e festave ne çdo fete
+                            Arome festive, teksture e bute dhe nje shije qe te sjell ngrohtesi.
+                            Panettone HoneyBake pergatitet me kujdes dhe perkushtim, duke kombinuar traditen me cilesine
+                            per nje embelsire perfekte per ditet e festave.
+                            I pasur, aromatik dhe ideal per ta shijuar me familjen apo per ta dhuruar tek njerezit e
+                            dashur.
+                            Sillni magjine e festave ne tryezen tuaj me HoneyBake.
+                        </p>
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+
+                    <img src="{% static 'images/macarons.jpg' %}" class="card-img-top" alt="Macarons"
+                        style="height: 250px; object-fit: cover;">
+
+                    <div class="card-body text-center d-flex flex-column">
+
+                        <h5 class="card-title">
+                            Macarons
+                        </h5>
+
+                        <p class="card-text">
+                            Ngjyra, elegance dhe shije.
+                            Te lehta, delikate dhe plot shije.
+                            Macarons HoneyBake jane krijuar per te sjelle nje prekje elegance ne çdo moment. Me guasken
+                            e tyre krokante, brendesine e bute dhe kombinimet e veçanta te shijeve, çdo macaroon eshte
+                            nje kenaqesi me vete.
+                            Zbuloni ngjyrat dhe shijet tona dhe gjeni kombinimin perfekt per ju.
+                        </p>
+
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0" style="background-color: #f8dcd1;">
+                    <img src="{% static 'images/akullore.jpg' %}" class="card-img-top" alt="Akullore"
+                        style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title">
+                            Akullore
+                        </h5>
+                        <p class="card-text">
+                            Freski qe shijohet ne çdo luge
+                            E fresket, kremoze dhe plot shije.
+                            Akulloret HoneyBake jane krijuar per t’ju dhuruar nje moment te embel freskie, me shije te
+                            pasura dhe teksture te bute qe shkrihet ne menyre perfekte ne çdo luge.
+                            Nga shijet klasike tek kombinimet me te veçanta, gjeni te preferuaren tuaj dhe shijoni nje
+                            copez embelsie qe ju freskon diten.
+                            Zgjidhni shijen tuaj te preferuar dhe shijojeni deri ne lugen e fundit!
+                        </p>
+                        <a href="{% url 'tortaPage' %}" class="btn btn-outline-dark mt-auto align-self-center">
+                            Shiko më shumë →
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+</section>
+{% endblock %}

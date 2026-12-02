@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Lër një review{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding-top: 120px; padding-bottom: 50px;">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-7 col-lg-6">
+
+            <div class="card shadow-sm border-0"
+                 style="background-color: #f8dcd1;">
+
+                <div class="card-body p-4">
+
+                    <h2 class="text-center mb-2">
+                        Ler nje vleresim
+                    </h2>
+
+                    <p class="text-center text-muted mb-4">
+                        {{ product.name }}
+                    </p>
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Emri
+                            </label>
+
+                            {{ form.reviewer_name }}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Vleresimi
+                            </label>
+
+                            {{ form.rating }}
+                        </div>
+
+
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Komenti
+                            </label>
+
+                            {{ form.comment }}
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-dark w-100">
+                            Dergo Review
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
